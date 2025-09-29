@@ -1,0 +1,29 @@
+timezone: "UTC"
+expected_interval_minutes: 15
+
+units:
+  # ontology_point_field → expected UoM and behavior
+  differential_electric_energy_accumulator:
+    expected_uom: "kWh"
+    behavior: "interval_energy"
+  output_power_sensor:
+    expected_uom: "kW"
+    behavior: "instantaneous_power"
+  total_electric_energy_accumulator:
+    expected_uom: "kWh"
+    behavior: "cumulative_energy"
+
+thresholds:
+  spike_std_multiplier: 5.0
+  step_std_multiplier: 5.0
+  flatline_minutes: 120
+  gap_small_minutes: 60
+  gap_medium_minutes: 360
+  gap_long_minutes: 1440
+
+interpolation:
+  medium_cap_forward_fill_minutes: 180
+  long_strategy: "leave_null"  # options: leave_null | tod_neighbor
+
+output:
+  write_parquet: true
